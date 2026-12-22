@@ -3,6 +3,7 @@ from pathlib import Path
 import streamlit as st
 
 IMAGE_PATH = Path(__file__).parent / "example_box_image_2.png"
+ORIENTATION_IMAGE_PATH = Path(__file__).parent / "box_paper_1.png"
 
 st.set_page_config(
     page_title="Wrapping Paper Dimension Calculator",
@@ -89,6 +90,13 @@ with st.form("wrapping_paper_form"):
         )
 
     submitted = st.form_submit_button("Compute", type="primary", use_container_width=True)
+
+if ORIENTATION_IMAGE_PATH.exists():
+    st.image(
+        str(ORIENTATION_IMAGE_PATH),
+        caption="Box orientation relative to cut wrapping paper",
+        width="stretch",
+    )
 
 if submitted:
     height_factor = height * 0.6
