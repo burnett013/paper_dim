@@ -25,11 +25,11 @@ if IMAGE_PATH.exists():
     )
 
 with st.expander("View Formulas"):
-    st.latex(r"\text{Paper Width} = D + (2O + 2F)(H \times 0.6)")
+    st.latex(r"\text{Paper Width} = L + (2O + 2F)(H \times 0.6)")
     st.latex(r"\text{Paper Length} = 2W + 2H + (H \times 0.6)")
     st.markdown(
         """
-        - **D**: Depth of the box
+        - **L**: Length of the box
         - **W**: Width of the box
         - **H**: Height of the box
         - **O**: Overhang (on 1 end of the box)
@@ -41,13 +41,13 @@ with st.form("wrapping_paper_form"):
     st.subheader("Box Dimensions")
     col1, col2, col3 = st.columns(3)
     with col1:
-        depth = st.number_input(
-            "Depth (D)",
+        length = st.number_input(
+            "Length (L)",
             min_value=0.0,
             value=16.0,
             step=0.25,
             format="%.2f",
-            help="Depth of the box (inches).",
+            help="Length of the box (inches).",
         )
     with col2:
         width = st.number_input(
@@ -101,7 +101,7 @@ if ORIENTATION_IMAGE_PATH.exists():
 if submitted:
     height_factor = height * 0.6
     end_allowance = (2 * overhang) + (2 * flap)
-    paper_width = depth + end_allowance * height_factor
+    paper_width = length + end_allowance * height_factor
     paper_length = (2 * width) + (2 * height) + height_factor
 
     st.divider()
@@ -121,11 +121,11 @@ if submitted:
         st.markdown(
             f"""
             **Paper Width**
-            - `D + (2O + 2F)(H × 0.6)`
-            - `{depth:g} + ([2 × {overhang:g}] + [2 × {flap:g}])({height:g} × 0.6)`
-            - `{depth:g} + ({2 * overhang:g} + {2 * flap:g})({height_factor:g})`
-            - `{depth:g} + {end_allowance:g}({height_factor:g})`
-            - `{depth:g} + {end_allowance * height_factor:g}`
+            - `L + (2O + 2F)(H × 0.6)`
+            - `{length:g} + ([2 × {overhang:g}] + [2 × {flap:g}])({height:g} × 0.6)`
+            - `{length:g} + ({2 * overhang:g} + {2 * flap:g})({height_factor:g})`
+            - `{length:g} + {end_allowance:g}({height_factor:g})`
+            - `{length:g} + {end_allowance * height_factor:g}`
             - **`{paper_width:g}"` wide**
 
             **Paper Length**
