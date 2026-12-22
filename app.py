@@ -3,7 +3,7 @@ from pathlib import Path
 import streamlit as st
 
 IMAGE_PATH = Path(__file__).parent / "example_box_image_2.png"
-ORIENTATION_IMAGE_PATH = Path(__file__).parent / "box_paper_1.png"
+ORIENTATION_IMAGE_PATH = Path(__file__).parent / "box_paper_2.PNG"
 
 st.set_page_config(
     page_title="Wrapping Paper Dimension Calculator",
